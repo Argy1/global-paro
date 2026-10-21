@@ -104,7 +104,7 @@ Current active program: Batch #1 — Singapore (50 nurses only)
   • Bonus: 2x salary
   • Medical insurance: depends on hospital
 
-Destination countries: 🇸🇬 Singapore, 🇺🇸 USA (NCLEX + CGFNS), 🇨🇦 Canada (NCLEX-RN), and more
+Destination countries: 🇸🇬 Singapore, 🇺🇸 USA (NCLEX), 🇨🇦 Canada (NCLEX-RN), and more
 
 Requirements for Singapore (3 tiers):
 - RN (Registered Nurse): Bachelor/Diploma in Nursing, valid STR/SIP, IELTS ≥ 6.5 or OET ≥ B
@@ -127,16 +127,16 @@ Pricing plans (one-time fee in SGD):
 QUICKSTART GUIDE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 The Quickstart Guide at /quickstart covers 10 chapters:
-1. Is Working Abroad Right for You?
-2. Understanding Licensing
-3. English Proficiency (IELTS / OET)
-4. NCLEX Preparation
-5. CGFNS & VisaScreen
-6. Document Checklist
-7. Financial Planning
-8. Employer Red vs Green Flags
-9. Life Abroad: What to Expect
-10. Your First 90 Days
+1. Global Nursing Shortage & Aging Populations
+2. Why English-Speaking Countries Need Nurses
+3. Skills & Competency Expectations
+4. English Language Requirements
+5. Licensing Pathway Overview
+6. Cultural Readiness
+7. Communication Challenges
+8. Common Barriers Nurses Face
+9. Ethical & Structured International Pathway
+10. How Global Paro Supports Each Step
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 FREE WEBINAR

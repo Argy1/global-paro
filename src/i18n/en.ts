@@ -45,8 +45,6 @@ const en = {
     explore: "Explore",
     support: "Support",
     helpCenter: "Help Center",
-    newsInsights: "News & Insights",
-    successStories: "Success Stories",
     forEmployers: "For Employers",
     privacy: "Privacy",
     programsPricing: "Programs & Pricing",
@@ -72,12 +70,6 @@ const en = {
     registerCtaTitle: "Start Your Journey Today",
     registerCtaDesc: "Your information is safe with us. We never share data without your consent, charge fees, or make promises we can't keep. Just real, transparent support.",
     registerCtaDisclaimer: "Consent-based communication only. Zero fees charged to nurses.",
-    newsTitle: "News & Insights",
-    newsSubtitle: "Stay informed about global nursing careers.",
-    newsEmpty: "Articles coming soon — stay tuned.",
-    storiesTitle: "Success Stories",
-    storiesSubtitle: "Real journeys from nurses who made the leap.",
-    storiesEmpty: "Stories coming soon — yours could be next.",
     connectTitle: "Connect With Us",
     followUs: "Follow Us",
     comingSoon: "Coming soon",
@@ -448,7 +440,6 @@ const en = {
         "Document checklist & validation",
         "English interview training",
         "Translate all required docs (Bahasa → English)",
-        "Assist for TrueMerit application & verification",
         "Assist for visa & working permit",
         "Free visa working permit processing",
         "Help to find apartment",
@@ -496,26 +487,6 @@ const en = {
       { q: "How is my data protected?", a: "We follow strict privacy practices. Your data is only used with your consent. See our Privacy Policy for details." },
       { q: "Can I delete my profile?", a: "Yes. Email hello@globalparo.com to request data deletion at any time." },
     ],
-  },
-
-  // ── News Detail ──
-  newsDetail: {
-    backToNews: "Back to News",
-    readyToStart: "Ready to Start?",
-    readyToStartDesc: "Take the first step toward your international nursing career.",
-    chatWithUs: "Chat With Us",
-    whatsappSupport: "WhatsApp Support",
-    relatedArticles: "Related Articles",
-  },
-
-  // ── Success Story Detail ──
-  storyDetail: {
-    backToStories: "Back to Success Stories",
-    startYourJourney: "Start Your Journey",
-    startYourJourneyDesc: "Inspired? Take the first step today.",
-    chatWithUs: "Chat With Us",
-    whatsappSupport: "WhatsApp Support",
-    moreStories: "More Stories",
   },
 
   // ── About Vision (inline) ──
@@ -812,27 +783,6 @@ const en = {
     cgnQuickstartGuide: "Quickstart Guide",
   },
 
-  // ── News ──
-  news: {
-    title: "News & Insights",
-    subtitle: "Stay informed with the latest guidance on international nursing careers.",
-    searchPlaceholder: "Search articles...",
-    noArticles: "No articles found",
-    noArticlesDesc: "Check back soon for new content.",
-    readyNextStep: "Ready to take the next step?",
-  },
-
-  // ── Success Stories ──
-  stories: {
-    title: "Success Stories",
-    subtitle: "Real transformation journeys from nurses who pursued international careers.",
-    searchPlaceholder: "Search stories...",
-    comingSoon: "Stories Coming Soon",
-    comingSoonDesc: "We're collecting stories from nurses. Check back soon!",
-    startJourney: "Start your own journey",
-    startJourneyDesc: "Every story begins with a single step.",
-  },
-
   // ── Privacy ──
   privacy: {
     title: "Privacy Notice",
@@ -944,10 +894,9 @@ const en = {
         title: "Licensing Pathway Overview",
         intro: "Each country has its own licensing requirements for internationally educated nurses. Navigating these pathways can feel overwhelming, but understanding the steps makes it manageable.",
         bullets: [
-          "USA: Requires CGFNS (Commission on Graduates of Foreign Nursing Schools) evaluation, NCLEX-RN exam, and VisaScreen certificate.",
+          "USA: Requires passing the NCLEX-RN exam and meeting the licensing requirements of the state board of nursing.",
           "Canada: Requires NNAS (National Nursing Assessment Service) evaluation, followed by provincial/territorial licensing body requirements.",
           "Singapore: Requires SNB (Singapore Nursing Board) registration with credential verification and potential bridging programs.",
-          "TrueMerit and CGFNS are credential evaluation services that verify your education meets destination country standards.",
           "The licensing process typically takes 6–18 months. Planning ahead and gathering documents early is critical.",
         ],
         nextStep: "Identify the specific licensing pathway for your target country. Start gathering your educational transcripts, nursing license, and other required documents as early as possible.",

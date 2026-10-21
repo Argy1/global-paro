@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { toast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-type ContentType = "QuickstartChapter" | "News" | "SuccessStory";
+type ContentType = "QuickstartChapter";
 
 interface ContentItem {
   id: string;
@@ -101,9 +101,7 @@ export default function AdminContentManager() {
     upsertItem.mutate({ ...item, published: !item.published });
   };
 
-  const news = allItems?.filter((i) => i.type === "News") || [];
   const chapters = allItems?.filter((i) => i.type === "QuickstartChapter") || [];
-  const stories = allItems?.filter((i) => i.type === "SuccessStory") || [];
 
   if (editing) {
     return (
@@ -129,24 +127,6 @@ export default function AdminContentManager() {
             <Label className="font-bold">Body (Markdown/HTML)</Label>
             <Textarea value={editing.body || ""} onChange={(e) => setEditing({ ...editing, body: e.target.value })} rows={12} className="font-mono text-sm" />
           </div>
-          {editing.type === "News" && (
-            <>
-              <div>
-                <Label className="font-bold">Tags (comma-separated)</Label>
-                <Input value={(editing.tags || []).join(", ")} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean) })} />
-              </div>
-              <div>
-                <Label className="font-bold">Country Focus</Label>
-                <Input value={editing.country_focus || ""} onChange={(e) => setEditing({ ...editing, country_focus: e.target.value })} />
-              </div>
-            </>
-          )}
-          {editing.type === "SuccessStory" && (
-            <div>
-              <Label className="font-bold">Cover Image URL</Label>
-              <Input value={editing.cover_image_url || ""} onChange={(e) => setEditing({ ...editing, cover_image_url: e.target.value })} />
-            </div>
-          )}
           <div>
             <Label className="font-bold">Publish Date</Label>
             <Input type="date" value={editing.publish_date || ""} onChange={(e) => setEditing({ ...editing, publish_date: e.target.value })} />
@@ -176,22 +156,18 @@ export default function AdminContentManager() {
       {isLoading ? (
         <div className="flex justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-primary" /></div>
       ) : (
-        <Tabs defaultValue="news">
+        <Tabs defaultValue="chapters">
           <TabsList className="mb-6">
-            <TabsTrigger value="news">News ({news.length})</TabsTrigger>
             <TabsTrigger value="chapters">Quickstart ({chapters.length})</TabsTrigger>
-            <TabsTrigger value="stories">Success Stories ({stories.length})</TabsTrigger>
           </TabsList>
 
           {[
-            { key: "news", items: news, type: "News" as ContentType },
             { key: "chapters", items: chapters, type: "QuickstartChapter" as ContentType },
-            { key: "stories", items: stories, type: "SuccessStory" as ContentType },
           ].map((section) => (
             <TabsContent key={section.key} value={section.key}>
               <div className="flex justify-end mb-4">
                 <Button variant="outline" size="sm" onClick={() => setEditing(emptyItem(section.type))}>
-                  <Plus className="h-4 w-4 mr-1" /> New {section.type === "QuickstartChapter" ? "Chapter" : section.type === "SuccessStory" ? "Story" : "Article"}
+                  <Plus className="h-4 w-4 mr-1" /> New Chapter
                 </Button>
               </div>
               <div className="bg-card rounded-xl border border-border overflow-x-auto">

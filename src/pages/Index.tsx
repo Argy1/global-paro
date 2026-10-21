@@ -10,8 +10,6 @@ import { Layout } from "@/components/layout/Layout";
 import { TrustBadgesStrip } from "@/components/campaign/TrustBadgesStrip";
 import { TutorialModal } from "@/components/home/TutorialModal";
 import { useSetting } from "@/hooks/useSiteSettings";
-import { useContent } from "@/hooks/useContent";
-import { useSuccessStories } from "@/hooks/useSuccessStories";
 import { useTranslation } from "@/i18n/LanguageContext";
 import heroBanner from "@/assets/hero-banner-desktop.png";
 import heroNurses from "@/assets/hero-nurses.jpg";
@@ -23,7 +21,6 @@ const quickstartTopics = [
   { title_en: "Understanding Licensing", title_id: "Memahami Lisensi", slug: "understanding-licensing" },
   { title_en: "English Proficiency (IELTS / OET)", title_id: "Kemahiran Bahasa Inggris (IELTS / OET)", slug: "english-proficiency" },
   { title_en: "NCLEX Preparation", title_id: "Persiapan NCLEX", slug: "nclex-preparation" },
-  { title_en: "CGFNS & VisaScreen", title_id: "CGFNS & VisaScreen", slug: "cgfns-visascreen" },
   { title_en: "Document Checklist", title_id: "Daftar Periksa Dokumen", slug: "document-checklist" },
   { title_en: "Financial Planning", title_id: "Perencanaan Keuangan", slug: "financial-planning" },
   { title_en: "Employer Red vs Green Flags", title_id: "Tanda Bahaya vs Tanda Aman Pemberi Kerja", slug: "employer-red-green-flags" },
@@ -61,12 +58,6 @@ export default function Index() {
   const { value: tutorialVideo } = useSetting("site_tutorial_video_url");
   const { value: linkedinUrl } = useSetting("linkedin_url");
   const { lang, t } = useTranslation();
-
-  const { data: newsItems } = useContent("News");
-  const { data: stories } = useSuccessStories();
-
-  const publishedNews = (newsItems ?? []).filter((n) => n.published).slice(0, 4);
-  const publishedStories = (stories ?? []).filter((s) => s.is_published).slice(0, 3);
 
   const whatsappHref = WHATSAPP_URL;
 
@@ -352,67 +343,6 @@ export default function Index() {
             </Button>
           </div>
           <p className="text-xs text-primary-foreground/50 mt-4">{t.home.registerCtaDisclaimer}</p>
-        </div>
-      </section>
-
-      {/* ─── 9. News & Insights ─── */}
-      <section className="py-12 lg:py-16">
-        <div className="container">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl lg:text-3xl font-extrabold text-foreground">{t.home.newsTitle}</h2>
-              <p className="text-muted-foreground text-sm mt-1">{t.home.newsSubtitle}</p>
-            </div>
-            <Button variant="link" asChild><Link to="/news">{t.common.viewAll} <ArrowRight className="h-4 w-4" /></Link></Button>
-          </div>
-          {publishedNews.length > 0 ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {publishedNews.map((item) => (
-                <Link key={item.id} to={`/news/${item.slug}`} className="group">
-                  <Card className="h-full hover:shadow-md transition-shadow">
-                    {item.cover_image_url && <img src={item.cover_image_url} alt={item.title} className="w-full h-40 object-cover rounded-t-lg" loading="lazy" />}
-                    <CardContent className={item.cover_image_url ? "p-4" : "p-6"}>
-                      <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-1">{item.title}</h3>
-                      {item.excerpt && <p className="text-sm text-muted-foreground line-clamp-2">{item.excerpt}</p>}
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <Card><CardContent className="py-12 text-center text-muted-foreground">{t.home.newsEmpty}</CardContent></Card>
-          )}
-        </div>
-      </section>
-
-      {/* ─── 10. Success Stories ─── */}
-      <section className="py-12 lg:py-16 bg-muted">
-        <div className="container">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl lg:text-3xl font-extrabold text-foreground">{t.home.storiesTitle}</h2>
-              <p className="text-muted-foreground text-sm mt-1">{t.home.storiesSubtitle}</p>
-            </div>
-            <Button variant="link" asChild><Link to="/success-stories">{t.common.viewAll} <ArrowRight className="h-4 w-4" /></Link></Button>
-          </div>
-          {publishedStories.length > 0 ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {publishedStories.map((story) => (
-                <Link key={story.id} to={`/success-stories/${story.slug}`} className="group">
-                  <Card className="h-full hover:shadow-md transition-shadow">
-                    {story.hero_image && <img src={story.hero_image} alt={story.title} className="w-full h-44 object-cover rounded-t-lg" loading="lazy" />}
-                    <CardContent className={story.hero_image ? "p-4" : "p-6"}>
-                      <p className="text-xs font-semibold mb-1" style={{ color: 'hsl(var(--accent))' }}>{story.origin_country} → {story.destination_country}</p>
-                      <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors mb-1">{story.nurse_name}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{story.excerpt}</p>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
-            </div>
-          ) : (
-            <Card><CardContent className="py-12 text-center text-muted-foreground">{t.home.storiesEmpty}</CardContent></Card>
-          )}
         </div>
       </section>
 

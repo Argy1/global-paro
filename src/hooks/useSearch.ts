@@ -57,25 +57,22 @@ export function useSearch(query: string) {
             p.category.toLowerCase().includes(q)
         );
 
-        // 2. Content items (News, SuccessStory, QuickstartChapter)
+        // 2. Content items (QuickstartChapter)
         const { data: contentItems } = await supabase
           .from("content_items" as any)
           .select("id, title, excerpt, slug, type")
           .eq("published", true)
+          .eq("type", "QuickstartChapter")
           .or(`title.ilike.%${q}%,excerpt.ilike.%${q}%,body.ilike.%${q}%`)
           .limit(8);
 
         const contentResults: SearchResult[] = ((contentItems as any[]) || []).map((item: any) => {
-          let url = "/quickstart";
-          if (item.type === "News") url = `/news/${item.slug}`;
-          else if (item.type === "SuccessStory") url = `/success-stories/${item.slug}`;
-          else if (item.type === "QuickstartChapter") url = `/quickstart/${item.slug}`;
           return {
             id: item.id,
             title: item.title,
             excerpt: item.excerpt || "",
-            url,
-            category: item.type === "SuccessStory" ? "Success Story" : item.type === "News" ? "News" : "Blog",
+            url: `/quickstart/${item.slug}`,
+            category: "Blog",
           };
         });
 

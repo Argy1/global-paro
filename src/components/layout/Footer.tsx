@@ -31,8 +31,6 @@ export function Footer() {
   const moreLinks = [
     { href: "/lms", label: "LMS" },
     { href: "/about#team", label: "Our Team" },
-    { href: "/news", label: "News & Insights" },
-    { href: "/success-stories", label: "Success Stories" },
     { href: "/employer", label: "For Employers" },
     { href: "/privacy", label: "Privacy Policy" },
   ];

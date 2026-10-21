@@ -47,8 +47,6 @@ const id: Translations = {
     explore: "Jelajahi",
     support: "Dukungan",
     helpCenter: "Pusat Bantuan",
-    newsInsights: "Berita & Wawasan",
-    successStories: "Kisah Sukses",
     forEmployers: "Untuk Pemberi Kerja",
     privacy: "Privasi",
     programsPricing: "Program & Harga",
@@ -74,12 +72,6 @@ const id: Translations = {
     registerCtaTitle: "Mulai Perjalanan Anda Hari Ini",
     registerCtaDesc: "Informasi Anda aman bersama kami. Kami tidak pernah membagikan data tanpa persetujuan Anda, memungut biaya, atau membuat janji yang tidak bisa kami tepati. Hanya dukungan nyata dan transparan.",
     registerCtaDisclaimer: "Komunikasi berbasis persetujuan saja. Tidak ada biaya yang dikenakan kepada perawat.",
-    newsTitle: "Berita & Wawasan",
-    newsSubtitle: "Tetap terinformasi tentang karier keperawatan global.",
-    newsEmpty: "Artikel segera hadir — nantikan.",
-    storiesTitle: "Kisah Sukses",
-    storiesSubtitle: "Perjalanan nyata dari perawat yang telah mengambil langkah.",
-    storiesEmpty: "Kisah segera hadir — milik Anda bisa jadi yang berikutnya.",
     connectTitle: "Terhubung Dengan Kami",
     followUs: "Ikuti Kami",
     comingSoon: "Segera hadir",
@@ -449,7 +441,6 @@ const id: Translations = {
         "Daftar periksa & validasi dokumen",
         "Pelatihan wawancara bahasa Inggris",
         "Terjemahkan semua dokumen yang diperlukan (Bahasa → Inggris)",
-        "Bantuan untuk aplikasi & verifikasi TrueMerit",
         "Bantuan untuk visa & izin kerja",
         "Pemrosesan izin kerja visa gratis",
         "Bantuan mencari apartemen",
@@ -497,26 +488,6 @@ const id: Translations = {
       { q: "Bagaimana data saya dijaga keamanannya?", a: "Kami menerapkan praktik privasi yang ketat. Data kamu hanya digunakan atas izinmu. Baca Kebijakan Privasi kami untuk informasi lebih lengkap." },
       { q: "Bisakah saya menghapus profil saya?", a: "Bisa. Kirim email ke hello@globalparo.com untuk meminta penghapusan data kapan saja." },
     ],
-  },
-
-  // ── Detail Berita ──
-  newsDetail: {
-    backToNews: "Kembali ke Berita",
-    readyToStart: "Siap Memulai?",
-    readyToStartDesc: "Ambil langkah pertama menuju karier keperawatan internasionalmu.",
-    chatWithUs: "Hubungi Kami",
-    whatsappSupport: "Dukungan WhatsApp",
-    relatedArticles: "Artikel Terkait",
-  },
-
-  // ── Detail Kisah Sukses ──
-  storyDetail: {
-    backToStories: "Kembali ke Kisah Sukses",
-    startYourJourney: "Mulai Perjalananmu",
-    startYourJourneyDesc: "Terinspirasi? Ambil langkah pertamamu sekarang.",
-    chatWithUs: "Hubungi Kami",
-    whatsappSupport: "Dukungan WhatsApp",
-    moreStories: "Kisah Lainnya",
   },
 
   // ── Visi (About Vision) ──
@@ -813,27 +784,6 @@ const id: Translations = {
     cgnQuickstartGuide: "Panduan Cepat",
   },
 
-  // ── Berita ──
-  news: {
-    title: "Berita & Wawasan",
-    subtitle: "Tetap terinformasi dengan panduan terbaru tentang karier keperawatan internasional.",
-    searchPlaceholder: "Cari artikel...",
-    noArticles: "Tidak ada artikel ditemukan",
-    noArticlesDesc: "Periksa kembali segera untuk konten baru.",
-    readyNextStep: "Siap mengambil langkah selanjutnya?",
-  },
-
-  // ── Kisah Sukses ──
-  stories: {
-    title: "Kisah Sukses",
-    subtitle: "Perjalanan transformasi nyata dari perawat yang mengejar karier internasional.",
-    searchPlaceholder: "Cari kisah...",
-    comingSoon: "Kisah Segera Hadir",
-    comingSoonDesc: "Kami sedang mengumpulkan kisah dari perawat. Periksa kembali segera!",
-    startJourney: "Mulai perjalanan Anda sendiri",
-    startJourneyDesc: "Setiap kisah dimulai dengan satu langkah.",
-  },
-
   // ── Privasi ──
   privacy: {
     title: "Pemberitahuan Privasi",
@@ -945,10 +895,9 @@ const id: Translations = {
         title: "Gambaran Proses Lisensi Internasional",
         intro: "Setiap negara punya persyaratan lisensi tersendiri untuk perawat lulusan luar negeri. Prosesnya memang terasa rumit, tapi kalau tahu langkah-langkahnya, semuanya bisa dijalankan.",
         bullets: [
-          "AS: Perlu evaluasi CGFNS, ujian NCLEX-RN, dan sertifikat VisaScreen.",
+          "AS: Perlu lulus ujian NCLEX-RN dan memenuhi persyaratan lisensi dari badan keperawatan negara bagian.",
           "Kanada: Perlu evaluasi NNAS, lalu penuhi persyaratan badan lisensi di provinsi atau teritori tujuan.",
           "Singapura: Perlu pendaftaran di SNB (Singapore Nursing Board) dengan verifikasi kredensial dan mungkin program bridging.",
-          "TrueMerit dan CGFNS adalah lembaga yang memverifikasi bahwa pendidikanmu sesuai standar negara tujuan.",
           "Proses lisensi biasanya membutuhkan waktu 6–18 bulan. Kumpulkan dokumen sejak dini dan jangan tunggu menit terakhir.",
         ],
         nextStep: "Cari tahu jalur lisensi yang spesifik untuk negara tujuanmu. Mulai kumpulkan transkrip akademik, surat lisensi, dan dokumen pendukung lainnya sesegera mungkin.",

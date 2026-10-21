@@ -1,9 +1,11 @@
 import dumaPhoto from "@/assets/team-duma-evi.png";
 import timothyPhoto from "@/assets/team-dr-timothy-low.png";
-import reiPhoto from "@/assets/team-rei-lim.png";
+import pengPhoto from "@/assets/team-peng-chung-mien.jpg";
 import aulianaPhoto from "@/assets/team-auliana-idi-retnani.png";
 import dodyPhoto from "@/assets/team-dody-senputra.png";
-import brigitaPhoto from "@/assets/team-brigita-diansari.png";
+import irhamPhoto from "@/assets/team-irham-nasrulloh.jpg";
+import anggiPhoto from "@/assets/team-anggi-ariffanty.jpg";
+import esterlitaPhoto from "@/assets/team-esterlita-mamahit.jpg";
 
 export type LocalizedText = {
   id: string;
@@ -33,13 +35,13 @@ export const teamProfiles: TeamProfile[] = [
       id: "",
     },
     description: {
-      en: "Duma Evi is the Founder and CEO of Global Paro, a healthcare career platform building structured international pathways for nurses and healthcare professionals. Her mission is to help talented nurses from emerging markets access global career opportunities; ethically, strategically, and at scale.\n\nPreviously, she held leadership roles at Elsevier, Eli Lilly, MIMS, and the Embassy of the Netherlands in Indonesia, bringing over 19 years of experience in healthcare.",
-      id: "Duma Evi adalah Founder dan CEO Global Paro, sebuah platform karier kesehatan yang membangun jalur internasional terstruktur bagi perawat dan tenaga kesehatan. Misinya adalah membantu perawat berbakat dari pasar berkembang mengakses peluang karier global secara etis, strategis, dan berdampak luas.\n\nSebelumnya, ia memegang peran kepemimpinan di Elsevier, Eli Lilly, MIMS, serta Kedutaan Besar Belanda di Indonesia, dengan pengalaman lebih dari 19 tahun di sektor kesehatan.",
+      en: "Duma Evi is the Founder and CEO of Global Paro, a healthcare career platform building structured international pathways for nurses and healthcare professionals.\n\nHer mission is to help talented nurses from emerging markets access global career opportunities; ethically, strategically, and at scale.",
+      id: "Duma Evi adalah Founder dan CEO Global Paro, sebuah platform karier kesehatan yang membangun jalur internasional terstruktur bagi perawat dan tenaga kesehatan.\n\nMisinya adalah membantu perawat berbakat dari pasar berkembang mengakses peluang karier global secara etis, strategis, dan berdampak luas.",
     },
   },
   {
     id: "timothy-low",
-    name: "Dr. TIMOTHY LOW",
+    name: "dr. TIMOTHY LOW",
     photo: timothyPhoto,
     title: {
       en: "Board Advisor",
@@ -50,25 +52,25 @@ export const teamProfiles: TeamProfile[] = [
       id: "Komunitas Penyedia Layanan Kesehatan",
     },
     description: {
-      en: "A healthcare entrepreneur and cross-border life sciences strategist operating across Asia, and as strategic investor.\n\nBased in Singapore, Singapore based physicians-leader and former CEO of Gleneagles Hospital and Farrer Park Hospital. Leader of Global Healthcare Investment at Pavillion Capital (Temasek affiliate).",
-      id: "Seorang entrepreneur di bidang kesehatan dan strategis life sciences lintas negara yang beroperasi di Asia, sekaligus investor strategis.\n\nBerbasis di Singapura, beliau merupakan physician-leader dan mantan CEO Gleneagles Hospital serta Farrer Park Hospital. Saat ini memimpin investasi Global Healthcare di Pavillion Capital (afiliasi Temasek).",
+      en: "A healthcare entrepreneur and cross-border life sciences strategist operating across Asia, and as strategic investor.\n\nFormer CEO of Gleneagles Hospital and Farrer Park Hospital. Leader of Global Healthcare Investment at Pavillion Capital (Temasek affiliate).",
+      id: "Seorang entrepreneur di bidang kesehatan dan strategis life sciences lintas negara yang beroperasi di Asia, sekaligus investor strategis.\n\nMantan CEO Gleneagles Hospital dan Farrer Park Hospital. Memimpin investasi Global Healthcare di Pavillion Capital (afiliasi Temasek).",
     },
   },
   {
-    id: "rei-lim",
-    name: "REI LIM",
-    photo: reiPhoto,
+    id: "peng-chung-mien",
+    name: "dr. PENG CHUNG MIEN",
+    photo: pengPhoto,
     title: {
+      en: "Board Advisor",
+      id: "Penasihat Dewan",
+    },
+    subtitle: {
       en: "Strategic Investor",
       id: "Investor Strategis",
     },
-    subtitle: {
-      en: "",
-      id: "",
-    },
     description: {
-      en: "Rei Lim is a healthcare entrepreneur and cross-border commercial strategist operating across Asia's life sciences sector.\n\nHe is the Founder of Pharminex, a cross-border life sciences platform connecting leading Chinese biotech innovations with Southeast Asian and global partners. The platform facilitates structured introductions, commercial alignment, and regional execution.",
-      id: "Rei Lim adalah entrepreneur kesehatan dan strategis komersial lintas negara yang beroperasi di sektor life sciences Asia.\n\nIa adalah Founder Pharminex, platform life sciences lintas negara yang menghubungkan inovasi biotech terdepan dari Tiongkok dengan mitra di Asia Tenggara dan global. Platform ini memfasilitasi pengenalan terstruktur, penyelarasan komersial, dan eksekusi regional.",
+      en: "Distinguished healthcare executive, seasoned hospital and corporate investor, Chairman and Group CEO of The Farrer Park Company.\n\nBrings extensive expertise in venture-scale healthcare operations and strategic advisory.",
+      id: "Eksekutif kesehatan terkemuka, investor rumah sakit dan korporasi berpengalaman, serta Chairman dan Group CEO The Farrer Park Company.\n\nMembawa keahlian luas dalam operasional layanan kesehatan skala venture dan penasihat strategis.",
     },
   },
   {
@@ -84,8 +86,8 @@ export const teamProfiles: TeamProfile[] = [
       id: "Ahli Pemasaran Farmasi",
     },
     description: {
-      en: "Lia is a Marketing Lead at APL, a Zuellig Pharma Company in Indonesia, with extensive experience in marketing and product strategy within the pharmaceutical sector.\n\nShe has previously held roles at Boehringer Ingelheim and other organizations, contributing to digital marketing support, product management, and brand development. Her career reflects a strong focus on strategic marketing and innovation in healthcare.",
-      id: "Lia adalah Marketing Lead di APL, perusahaan Zuellig Pharma di Indonesia, dengan pengalaman luas pada strategi pemasaran dan produk di sektor farmasi.\n\nSebelumnya, ia memegang berbagai peran di Boehringer Ingelheim dan organisasi lain, berkontribusi pada dukungan digital marketing, manajemen produk, serta pengembangan merek. Kariernya mencerminkan fokus kuat pada pemasaran strategis dan inovasi di bidang kesehatan.",
+      en: "Lia is a Marketing Lead at APL, with extensive experience in marketing and product strategy within the pharmaceutical sector.\n\nShe has held roles at Boehringer Ingelheim and other organizations, focusing on strategic marketing, product management, digital marketing, brand development, and healthcare innovation.",
+      id: "Lia adalah Marketing Lead di APL, dengan pengalaman luas pada strategi pemasaran dan produk di sektor farmasi.\n\nIa pernah memegang berbagai peran di Boehringer Ingelheim dan organisasi lain, dengan fokus pada pemasaran strategis, manajemen produk, pemasaran digital, pengembangan merek, dan inovasi layanan kesehatan.",
     },
   },
   {
@@ -101,25 +103,59 @@ export const teamProfiles: TeamProfile[] = [
       id: "",
     },
     description: {
-      en: "CTO of Skillio, an LMS platform that prepares students for internships in Singapore.\n\nCurrently with ByteDance /TikTok in Singapore.",
+      en: "CTO of Skillio, an LMS platform that prepares students for internships in Singapore.\n\nCurrently with ByteDance / TikTok in Singapore.",
       id: "CTO Skillio, platform LMS yang mempersiapkan siswa untuk program magang di Singapura.\n\nSaat ini berkarya di ByteDance / TikTok Singapura.",
     },
   },
   {
-    id: "brigita-dianasari",
-    name: "BRIGITA DIANASARI",
-    photo: brigitaPhoto,
+    id: "irham-nasrulloh",
+    name: "MUHAMAD IRHAM NASRULLOH",
+    photo: irhamPhoto,
     title: {
-      en: "Content Creator Healthcare",
-      id: "Content Creator Healthcare",
+      en: "Digital Marketing",
+      id: "Digital Marketing",
     },
     subtitle: {
-      en: "& Marketing Nurse Community",
-      id: "& Marketing Nurse Community",
+      en: "",
+      id: "",
     },
     description: {
-      en: "Gita is a Bachelor of nursing with with 7 years experience in providing high-quality patient care in diverse healthcare environments, including operating theatre and clinic.\n\nShe develops and manages engaging content for social media and developing communication strategy in Nurse Community",
-      id: "Gita adalah Sarjana Keperawatan dengan pengalaman 7 tahun dalam memberikan layanan pasien berkualitas tinggi di berbagai lingkungan kesehatan, termasuk kamar operasi dan klinik.\n\nIa mengembangkan dan mengelola konten media sosial yang menarik serta menyusun strategi komunikasi untuk komunitas perawat.",
+      en: "Irham is a digital content creator focused on social media marketing, video production, and visual branding.\n\nHe creates simple, educative, and high-quality content (carousels, reels, and stories) that strengthens Global Paro's brand and engages the nursing community.",
+      id: "Irham adalah content creator digital yang berfokus pada pemasaran media sosial, produksi video, dan visual branding.\n\nIa membuat konten sederhana, edukatif, dan berkualitas tinggi (carousel, reels, dan stories) yang memperkuat merek Global Paro dan melibatkan komunitas perawat.",
+    },
+  },
+  {
+    id: "anggi-ariffanty",
+    name: "ANGGI ARIFFANTY",
+    photo: anggiPhoto,
+    title: {
+      en: "Data Entry &",
+      id: "Data Entry &",
+    },
+    subtitle: {
+      en: "Administrative Specialist",
+      id: "Spesialis Administrasi",
+    },
+    description: {
+      en: "Anggi brings expertise in data management, administrative operations, and digital tools to streamline business processes.\n\nShe ensures data accuracy and operational efficiency while continuously improving workflows to support Global PARO's growth.",
+      id: "Anggi memiliki keahlian dalam manajemen data, operasional administrasi, dan alat digital untuk menyederhanakan proses bisnis.\n\nIa memastikan akurasi data dan efisiensi operasional sambil terus memperbaiki alur kerja untuk mendukung pertumbuhan Global PARO.",
+    },
+  },
+  {
+    id: "esterlita-mamahit",
+    name: "ESTERLITA MAMAHIT",
+    photo: esterlitaPhoto,
+    title: {
+      en: "Social media marketing",
+      id: "Pemasaran media sosial",
+    },
+    subtitle: {
+      en: "& community",
+      id: "& komunitas",
+    },
+    description: {
+      en: "Ester is a registered nurse with 7 years experience in ICU and currently working at private hospital in Jakarta.\n\nShe develops and manages engaging content for social media and developing communication strategy in Nurse Community.",
+      id: "Ester adalah perawat terdaftar dengan pengalaman 7 tahun di ICU dan saat ini bekerja di rumah sakit swasta di Jakarta.\n\nIa mengembangkan dan mengelola konten media sosial yang menarik serta menyusun strategi komunikasi untuk komunitas perawat.",
     },
   },
 ];

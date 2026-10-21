@@ -228,39 +228,6 @@ const ENDPOINTS: Endpoint[] = [
     },
     responses: [{ status: 201, description: "Registration created." }],
   },
-  // ─── Content ─────────────────────────────────────────────────────────────────
-  {
-    method: "GET",
-    path: "/rest/v1/content?is_published=eq.true&order=publish_date.desc&limit=5",
-    summary: "List Published Articles",
-    description: "Returns published news and success story articles. Used on /news.",
-    auth: "Anon Key",
-    tags: ["Content"],
-    tryable: true,
-    responses: [
-      {
-        status: 200,
-        description: "Array of content objects.",
-        example: [{ id: "uuid", title: "Indonesian Nurses in Singapore", category: "Career Abroad" }],
-      },
-    ],
-  },
-  {
-    method: "GET",
-    path: "/rest/v1/success_stories?is_published=eq.true&order=publish_date.desc&limit=5",
-    summary: "List Success Stories",
-    description: "Returns published nurse success stories. Used on /success-stories.",
-    auth: "Anon Key",
-    tags: ["Content"],
-    tryable: true,
-    responses: [
-      {
-        status: 200,
-        description: "Array of success story objects.",
-        example: [{ id: "uuid", nurse_name: "Sari", destination_country: "Singapore" }],
-      },
-    ],
-  },
   // ─── Chat ─────────────────────────────────────────────────────────────────────
   {
     method: "POST",
@@ -343,7 +310,7 @@ const ENDPOINTS: Endpoint[] = [
   },
 ];
 
-const ALL_TAGS = ["Edge Functions", "Auth", "Candidates", "Employers", "Webinars", "Content", "Chat"] as const;
+const ALL_TAGS = ["Edge Functions", "Auth", "Candidates", "Employers", "Webinars", "Chat"] as const;
 
 // ─── CopyButton ───────────────────────────────────────────────────────────────
 function CopyButton({ text }: { text: string }) {

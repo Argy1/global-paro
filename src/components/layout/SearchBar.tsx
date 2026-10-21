@@ -9,11 +9,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   Program: "bg-purple-100 text-purple-700",
   Learning: "bg-emerald-100 text-emerald-700",
   Blog: "bg-orange-100 text-orange-700",
-  News: "bg-sky-100 text-sky-700",
   FAQ: "bg-yellow-100 text-yellow-700",
   Webinar: "bg-pink-100 text-pink-700",
   Pathway: "bg-teal-100 text-teal-700",
-  "Success Story": "bg-green-100 text-green-700",
 };
 
 export function SearchBar() {

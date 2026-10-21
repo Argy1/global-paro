@@ -88,18 +88,6 @@ const routeSEO: Record<string, SEOConfig> = {
     descEn: "Learn about the CGN certification — a prerequisite for NCLEX registration for Indonesian nurses.",
     descId: "Pelajari sertifikasi CGN — syarat wajib pendaftaran NCLEX bagi perawat Indonesia.",
   },
-  "/news": {
-    titleEn: "News & Insights | Global PARO",
-    titleId: "Berita & Wawasan | Global PARO",
-    descEn: "Stay informed with the latest guidance, news, and updates on international nursing careers.",
-    descId: "Tetap terinformasi dengan panduan terbaru, berita, dan pembaruan tentang karier keperawatan internasional.",
-  },
-  "/success-stories": {
-    titleEn: "Success Stories | Global PARO",
-    titleId: "Kisah Sukses | Global PARO",
-    descEn: "Real transformation journeys from Indonesian nurses who pursued and achieved their international careers.",
-    descId: "Kisah transformasi nyata dari perawat Indonesia yang berhasil mengejar dan meraih karier internasional mereka.",
-  },
   "/help": {
     titleEn: "Help Center | Global PARO",
     titleId: "Pusat Bantuan | Global PARO",
@@ -168,11 +156,6 @@ export function useSEO() {
   useEffect(() => {
     const pathname = location.pathname;
 
-    // Dynamic article routes — handled by useArticleSEO in the page
-    if (pathname.match(/^\/news\/.+/) || pathname.match(/^\/success-stories\/.+/)) {
-      return;
-    }
-
     const config =
       routeSEO[pathname] ||
       Object.entries(routeSEO).find(([key]) => pathname.startsWith(key + "/"))?.[1] ||
@@ -182,46 +165,4 @@ export function useSEO() {
     const desc = lang === "id" ? config.descId : config.descEn;
     applyMeta(title, desc, lang);
   }, [lang, location.pathname]);
-}
-
-/**
- * useArticleSEO — call inside NewsDetail / SuccessStoryDetail once article data loads.
- */
-export function useArticleSEO(opts: {
-  title?: string | null;
-  excerpt?: string | null;
-  coverImage?: string | null;
-  type: "news" | "success-story";
-}) {
-  const { lang } = useTranslation();
-  const { title, excerpt, coverImage, type } = opts;
-
-  useEffect(() => {
-    if (!title) return;
-
-    const suffix = " | Global PARO";
-    const metaTitle = title.length > 55 ? title.slice(0, 52) + "..." + suffix : title + suffix;
-    const metaDesc = excerpt
-      ? excerpt.length > 155
-        ? excerpt.slice(0, 152) + "..."
-        : excerpt
-      : type === "news"
-      ? lang === "id"
-        ? "Baca artikel terbaru tentang karier keperawatan internasional di Global PARO."
-        : "Read the latest article on international nursing careers at Global PARO."
-      : lang === "id"
-      ? "Kisah inspiratif perawat Indonesia yang berhasil meraih karier internasional."
-      : "An inspiring story of an Indonesian nurse achieving an international career.";
-
-    applyMeta(metaTitle, metaDesc, lang);
-
-    // og:image — inject/update when cover image is available
-    if (coverImage) {
-      setMeta("og:image", coverImage, true);
-      setMeta("og:image:width", "1200", true);
-      setMeta("og:image:height", "630", true);
-      setMeta("twitter:image", coverImage);
-      setMeta("twitter:card", "summary_large_image");
-    }
-  }, [title, excerpt, coverImage, lang, type]);
 }

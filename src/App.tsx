@@ -16,10 +16,6 @@ import Register from "./pages/Register";
 import RegisterSuccess from "./pages/RegisterSuccess";
 import Quickstart from "./pages/Quickstart";
 import QuickstartChapter from "./pages/QuickstartChapter";
-import News from "./pages/News";
-import NewsDetail from "./pages/NewsDetail";
-import SuccessStories from "./pages/SuccessStories";
-import SuccessStoryDetail from "./pages/SuccessStoryDetail";
 import LMS from "./pages/LMS";
 import IELTSPrep from "./pages/lms/IELTSPrep";
 import CertifiedGlobalNurse from "./pages/lms/CertifiedGlobalNurse";
@@ -82,10 +78,8 @@ const App = () => (
               <Route path="/register/success" element={<RegisterSuccess />} />
               <Route path="/quickstart" element={<Quickstart />} />
               <Route path="/quickstart/:slug" element={<QuickstartChapter />} />
-              <Route path="/news" element={<News />} />
-              <Route path="/news/:slug" element={<NewsDetail />} />
-              <Route path="/success-stories" element={<SuccessStories />} />
-              <Route path="/success-stories/:slug" element={<SuccessStoryDetail />} />
+              <Route path="/news/*" element={<Navigate to="/" replace />} />
+              <Route path="/success-stories/*" element={<Navigate to="/" replace />} />
               <Route path="/lms" element={<LMS />} />
               <Route path="/lms/ielts" element={<IELTSPrep />} />
               <Route path="/lms/certified" element={<CertifiedGlobalNurse />} />
