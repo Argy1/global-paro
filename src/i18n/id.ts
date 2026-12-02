@@ -188,10 +188,10 @@ const id: Translations = {
       { title: "Pertumbuhan Berkelanjutan", desc: "Membangun ekosistem jangka panjang di mana perawat, pemberi kerja, dan komunitas bisa tumbuh bersama." },
     ],
     visionStats: [
-      { value: "10+", label: "Negara Terjangkau" },
-      { value: "1000+", label: "Perawat Didukung" },
-      { value: "50+", label: "Rumah Sakit Mitra" },
-      { value: "95%", label: "Tingkat Kepuasan" },
+      { value: "2.000+", label: "Perawat dalam Jaringan" },
+      { value: "1.200+", label: "Pelamar Lolos Dokumen" },
+      { value: "20+", label: "Webinar & Event" },
+      { value: "3", label: "Batch THE BRIDGE" },
     ],
     visionForNursesCard: "Sebuah dunia di mana setiap perawat Indonesia bisa mengakses pelatihan berkelas dunia, dukungan sertifikasi, dan penempatan di peran internasional impian mereka.",
     visionForHealthcareCard: "Ekosistem global yang berkelanjutan di mana institusi kesehatan internasional mendapatkan akses ke tenaga keperawatan Indonesia yang terampil dan siap bekerja.",
@@ -330,7 +330,7 @@ const id: Translations = {
   // ── Program ──
   programs: {
     title: "Program & Harga",
-    subtitle: "Bergabung dengan 1000+ Perawat Indonesia Membangun Karier Kesehatan Global Mereka",
+    subtitle: "Bergabung dengan 2.000+ Perawat Indonesia Membangun Karier Kesehatan Global Mereka",
     batchInfo: "🚀 Batch #1 — Jadwal penempatan: 31 Mei 2026 | Pendaftaran dibuka hingga 15 Maret 2026",
     fiftyNursesOnly: "HANYA 50 PERAWAT",
     fiftyNursesDesc: "Tempat terbatas tersedia untuk Batch #1. Amankan tempat Anda sekarang.",
@@ -343,7 +343,7 @@ const id: Translations = {
     batchHeroRegistration: "Pendaftaran dibuka hingga 15 Maret 2026",
     batchHeroApply: "Daftar Sekarang",
     batchPageTitle: "Program",
-    batchPageSubtitle: "Bergabung dengan 1000+ Perawat Indonesia Membangun Karier Kesehatan Global Mereka",
+    batchPageSubtitle: "Bergabung dengan 2.000+ Perawat Indonesia Membangun Karier Kesehatan Global Mereka",
     batchDetailsTitle: "Batch #1 — Detail Program",
     batchRoleLabel: "Peran",
     batchContractLabel: "Kontrak",

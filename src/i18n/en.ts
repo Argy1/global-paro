@@ -186,10 +186,10 @@ const en = {
       { title: "Sustainable Growth", desc: "Building a long-term ecosystem where nurses, employers, and communities all thrive together." },
     ],
     visionStats: [
-      { value: "10+", label: "Countries Reached" },
-      { value: "1000+", label: "Nurses Supported" },
-      { value: "50+", label: "Partner Hospitals" },
-      { value: "95%", label: "Satisfaction Rate" },
+      { value: "2,000+", label: "Nurses in Our Network" },
+      { value: "1,200+", label: "Qualified Applicants" },
+      { value: "20+", label: "Webinars & Events" },
+      { value: "3", label: "THE BRIDGE Cohorts" },
     ],
     visionForNursesCard: "A world where every Indonesian nurse can access world-class training, certification support, and placement into their dream international role.",
     visionForHealthcareCard: "A sustainable global ecosystem where international healthcare institutions gain access to skilled, well-prepared Indonesian nursing professionals.",
@@ -329,7 +329,7 @@ const en = {
   // ── Programs ──
   programs: {
     title: "Programs & Pricing",
-    subtitle: "Join 1000+ Indonesian Nurses Building Their Global Healthcare Careers",
+    subtitle: "Join 2,000+ Indonesian Nurses Building Their Global Healthcare Careers",
     batchInfo: "🚀 Batch #1 — Deployment timeline: 31st May 2026 | Registration open until 15th April 2026",
     fiftyNursesOnly: "50 NURSES ONLY",
     fiftyNursesDesc: "Limited spots available for Batch #1. Secure your place now.",
@@ -342,7 +342,7 @@ const en = {
     batchHeroRegistration: "Registration open until 15th April 2026",
     batchHeroApply: "Apply Now",
     batchPageTitle: "Programs",
-    batchPageSubtitle: "Join 1000+ Indonesian Nurses Building Their Global Healthcare Careers",
+    batchPageSubtitle: "Join 2,000+ Indonesian Nurses Building Their Global Healthcare Careers",
     batchDetailsTitle: "Batch #1 — Program Details",
     batchRoleLabel: "Role",
     batchContractLabel: "Contract",

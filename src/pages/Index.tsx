@@ -69,7 +69,7 @@ export default function Index() {
   ];
 
   const stats = [
-    { num: "1000+", label: t.home.statsNurses },
+    { num: "2,000+", label: t.home.statsNurses },
     { num: "3", label: t.home.statsCountries },
     { num: "AI+Human", label: t.home.statsSupportModel },
     { num: "0 Fee", label: t.home.statsFee },

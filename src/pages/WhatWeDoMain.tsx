@@ -13,7 +13,7 @@ export default function WhatWeDoMain() {
 
   const stats = [
     { value: "10+", label: t.whatWeDo.statsCountries },
-    { value: "1000+", label: t.whatWeDo.statsNurses },
+    { value: "2,000+", label: t.whatWeDo.statsNurses },
     { value: "50+", label: t.whatWeDo.statsEmployers },
     { value: "24/7", label: t.whatWeDo.statsSupport },
   ];
