@@ -1,0 +1,10 @@
+# Serve index.html for client-side routes so links like /about or
+# /what-we-do/employers work when opened directly or refreshed.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
