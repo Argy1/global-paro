@@ -8,6 +8,9 @@ export interface EmployerInquiryInsert {
   contact_mobile: string;
   workforce_needs: string;
   preferred_timeline?: string;
+  contact_name?: string;
+  nurses_needed?: number;
+  message?: string;
 }
 
 export function useSubmitEmployerInquiry() {

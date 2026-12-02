@@ -643,9 +643,9 @@ const id: Translations = {
   // ── Terima Kasih Pemberi Kerja ──
   employerThanks: {
     title: "Terima Kasih atas Pertanyaan Anda",
-    subtitle: "Tim kami akan meninjau pengiriman Anda dan merespons dalam 2 hari kerja.",
+    subtitle: "Tim kami akan meninjau pengiriman Anda dan merespons dalam 24 jam.",
     howItWorks: "Cara Global Paro Bekerja",
-    howItWorksDesc: "Kami menghubungkan institusi kesehatan dengan perawat internasional terseleksi dan termotivasi melalui proses rekrutmen yang etis dan transparan. Kami tidak pernah memungut biaya kepada perawat — model kami dibangun di atas kepercayaan, persiapan terstruktur, dan kemitraan jangka panjang dengan pemberi kerja.",
+    howItWorksDesc: "Kami menghubungkan institusi kesehatan dengan perawat internasional terseleksi dan termotivasi melalui proses rekrutmen yang etis dan transparan. Model kami dibangun di atas kepercayaan, persiapan terstruktur, dan kemitraan jangka panjang dengan pemberi kerja.",
     bookDiscussion: "Jadwalkan Diskusi 20 Menit",
     bookingComingSoon: "Link pemesanan segera hadir",
     contactSupport: "Hubungi Dukungan",

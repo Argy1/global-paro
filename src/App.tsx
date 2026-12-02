@@ -25,7 +25,6 @@ import RequirementCriteria from "./pages/programs/RequirementCriteria";
 import Webinar from "./pages/programs/Webinar";
 import WebinarDetail from "./pages/programs/WebinarDetail";
 import Help from "./pages/Help";
-import Employer from "./pages/Employer";
 import EmployerThanks from "./pages/EmployerThanks";
 import Privacy from "./pages/Privacy";
 import Auth from "./pages/Auth";
@@ -90,7 +89,7 @@ const App = () => (
               <Route path="/programs/webinar" element={<Webinar />} />
               <Route path="/programs/webinar/:slug" element={<WebinarDetail />} />
               <Route path="/help" element={<Help />} />
-              <Route path="/employer" element={<Employer />} />
+              <Route path="/employer" element={<Navigate to="/what-we-do/employers" replace />} />
               <Route path="/employer/thanks" element={<EmployerThanks />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/auth" element={<Auth />} />
