@@ -642,9 +642,9 @@ const en = {
   // ── Employer Thanks ──
   employerThanks: {
     title: "Thank You for Your Inquiry",
-    subtitle: "Our team will review your submission and respond within 2 business days.",
+    subtitle: "Our team will review your submission and respond within 24 hours.",
     howItWorks: "How Global Paro Works",
-    howItWorksDesc: "We connect healthcare institutions with pre-screened, motivated international nurses through an ethical, transparent recruitment process. We never charge fees to nurses — our model is built on trust, structured preparation, and long-term partnership with employers.",
+    howItWorksDesc: "We connect healthcare institutions with pre-screened, motivated international nurses through an ethical, transparent recruitment process. Our model is built on trust, structured preparation, and long-term partnership with employers.",
     bookDiscussion: "Book a 20-Min Discussion",
     bookingComingSoon: "Booking link coming soon",
     contactSupport: "Contact Support",
