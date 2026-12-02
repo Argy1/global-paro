@@ -40,7 +40,7 @@ const stats = [
   { value: "3–6 mo", label: "hiring timeline, down from 6–12" },
 ];
 
-const nurseTypes = ["Registered Nurse (RN)", "Enrolled Nurse (EN)", "Healthcare Assistant (HCA)", "Specialty nurse", "Mix of roles"];
+const nurseTypes = ["Registered Nurse (RN)", "Enrolled Nurse (EN)", "Healthcare Assistant (HCA)", "Nursing Aide", "Specialty nurse", "Mix of roles"];
 // label -> number stored in employer_inquiries.nurses_needed (upper bound of the range)
 const headcounts: { label: string; value: number }[] = [
   { label: "1–5", value: 5 },
