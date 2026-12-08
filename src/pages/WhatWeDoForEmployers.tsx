@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AlertCircle, ArrowRight, BadgeDollarSign, Check, Clock, FileCheck2, GraduationCap, Leaf, Loader2, ShieldCheck, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, BadgeDollarSign, Check, CheckCircle2, Clock, FileCheck2, GraduationCap, Leaf, Loader2, ShieldCheck, Users } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { useSubmitEmployerInquiry } from "@/hooks/useEmployerInquiry";
 import { toast } from "@/hooks/use-toast";
@@ -75,6 +75,20 @@ export default function WhatWeDoForEmployers() {
   };
 
   const [sending, setSending] = useState(false);
+  const [sentTo, setSentTo] = useState<{ name: string; email: string } | null>(null);
+  const [countdown, setCountdown] = useState(5);
+
+  // After a successful submit, show the thank-you message for a few seconds,
+  // then move on to the thank-you page.
+  useEffect(() => {
+    if (!sentTo) return;
+    if (countdown <= 0) {
+      navigate("/employer/thanks");
+      return;
+    }
+    const t = setTimeout(() => setCountdown((c) => c - 1), 1000);
+    return () => clearTimeout(t);
+  }, [sentTo, countdown, navigate]);
 
   // The Google Sheet is the record of truth for inquiries. The Supabase copy
   // (admin dashboard) is best-effort, so its failure never blocks the visitor.
@@ -92,7 +106,9 @@ export default function WhatWeDoForEmployers() {
     submitInquiry.mutate({ ...data, nurses_needed: hc?.value, workforce_needs: `Nurse type: ${form.nurse_type}\nNurses needed: ${form.headcount}` });
     try {
       await sendToSheet({ ...data, nurse_type: form.nurse_type, headcount: form.headcount, page: window.location.href });
-      navigate("/employer/thanks");
+      setSending(false);
+      setSentTo({ name: data.contact_name.split(" ")[0], email: data.institutional_email });
+      document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch {
       setSending(false);
       toast({ title: "Submission failed", description: "Please check your connection and try again.", variant: "destructive" });
@@ -192,6 +208,25 @@ export default function WhatWeDoForEmployers() {
             </section>
 
             <section id="inquiry" className="scroll-mt-24 rounded-[18px] border border-[#DAE2E6] bg-white p-5 sm:p-[26px] shadow-[0_12px_30px_rgba(1,87,121,.08)]">
+              {sentTo ? (
+                <div role="status" aria-live="polite" className="flex flex-col items-center text-center py-8 sm:py-10">
+                  <div className="grid h-[72px] w-[72px] place-items-center rounded-full bg-[#E3F2F1] text-[#03989E] mb-5">
+                    <CheckCircle2 className="h-9 w-9" />
+                  </div>
+                  <h2 className="font-heading font-extrabold text-2xl tracking-tight">Thank you, {sentTo.name}!</h2>
+                  <p className="text-[15px] text-[#5C7A8A] mt-3 max-w-[34ch]">
+                    Your request has been received. Our partnerships team will review your hiring needs and contact you at <span className="text-[15px] font-bold text-[#0C2531] break-words">{sentTo.email}</span> within 24 hours to discuss suitable candidates and next steps.
+                  </p>
+                  <div className="w-full max-w-[260px] h-1 rounded-full bg-[#E3F2F1] overflow-hidden mt-7">
+                    <div className="h-full bg-[#03989E] transition-[width] duration-1000 ease-linear" style={{ width: `${((5 - countdown) / 5) * 100}%` }} />
+                  </div>
+                  <p className="text-xs text-[#5C7A8A] mt-2.5">Redirecting in {countdown}s…</p>
+                  <button type="button" onClick={() => navigate("/employer/thanks")} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#015779] hover:underline">
+                    Continue now <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              ) : (
+              <>
               <h2 className="font-heading font-extrabold text-2xl tracking-tight">Tell us what you need</h2>
               <div className="flex flex-wrap gap-[18px] text-[13.5px] text-[#5C7A8A] mt-2 mb-5">
                 <span className="flex items-center gap-1.5"><Clock className="h-[15px] w-[15px] text-[#03989E]" />Takes 1 minute</span>
@@ -214,6 +249,8 @@ export default function WhatWeDoForEmployers() {
                 </button>
                 <p className="sm:col-span-2 text-center text-xs text-[#5C7A8A]">Your details are used only to respond to this inquiry.</p>
               </form>
+              </>
+              )}
             </section>
           </div>
         </div>
