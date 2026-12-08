@@ -16,13 +16,9 @@ export interface EmployerInquiryInsert {
 export function useSubmitEmployerInquiry() {
   return useMutation({
     mutationFn: async (inquiry: EmployerInquiryInsert) => {
-      const { data, error } = await supabase
-        .from("employer_inquiries")
-        .insert(inquiry)
-        .select()
-        .single();
+      // No .select(): visitors may insert but not read rows back (RLS).
+      const { error } = await supabase.from("employer_inquiries").insert(inquiry);
       if (error) throw error;
-      return data;
     },
   });
 }

@@ -11,16 +11,16 @@ import heroNurse from "@/assets/employer-hero-nurse.jpg";
 // See scripts/employer-inquiry-sheet.gs. Leave empty to skip the sheet copy.
 const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyBYjMqWrxg-drJH9pMitrDz4PG0CFb4jvWUPJNaqfYEzJNk967pnpNwT8M8-ypgK_W/exec";
 
+// Resolves once the request has reached Apps Script; rejects on a network error.
+// text/plain + no-cors avoids a CORS preflight that Apps Script can't answer.
 function sendToSheet(payload: Record<string, string>) {
-  if (!SHEET_WEBHOOK_URL) return;
-  // text/plain + no-cors avoids a CORS preflight that Apps Script can't answer
-  fetch(SHEET_WEBHOOK_URL, {
+  return fetch(SHEET_WEBHOOK_URL, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(payload),
     keepalive: true,
-  }).catch(() => {});
+  });
 }
 
 const reasons = [
@@ -74,9 +74,13 @@ export default function WhatWeDoForEmployers() {
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [sending, setSending] = useState(false);
+
+  // The Google Sheet is the record of truth for inquiries. The Supabase copy
+  // (admin dashboard) is best-effort, so its failure never blocks the visitor.
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate() || sending) return;
     const hc = headcounts.find((h) => h.label === form.headcount);
     const data = {
       contact_name: form.contact_name.trim(),
@@ -84,14 +88,15 @@ export default function WhatWeDoForEmployers() {
       institutional_email: form.institutional_email.trim(),
       contact_mobile: form.contact_mobile.trim(),
     };
-    sendToSheet({ ...data, nurse_type: form.nurse_type, headcount: form.headcount, page: window.location.href });
-    submitInquiry.mutate(
-      { ...data, nurses_needed: hc?.value, workforce_needs: `Nurse type: ${form.nurse_type}\nNurses needed: ${form.headcount}` },
-      {
-        onSuccess: () => navigate("/employer/thanks"),
-        onError: () => toast({ title: "Submission failed", description: "Please try again.", variant: "destructive" }),
-      }
-    );
+    setSending(true);
+    submitInquiry.mutate({ ...data, nurses_needed: hc?.value, workforce_needs: `Nurse type: ${form.nurse_type}\nNurses needed: ${form.headcount}` });
+    try {
+      await sendToSheet({ ...data, nurse_type: form.nurse_type, headcount: form.headcount, page: window.location.href });
+      navigate("/employer/thanks");
+    } catch {
+      setSending(false);
+      toast({ title: "Submission failed", description: "Please check your connection and try again.", variant: "destructive" });
+    }
   };
 
   const errorText = (k: keyof FormState) =>
@@ -202,10 +207,10 @@ export default function WhatWeDoForEmployers() {
                 {select("headcount", "Nurses needed", headcounts.map((h) => h.label))}
                 <button
                   type="submit"
-                  disabled={submitInquiry.isPending}
+                  disabled={sending}
                   className="sm:col-span-2 mt-1 inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#015779] hover:bg-[#014764] py-[15px] font-bold text-white transition-colors disabled:opacity-60"
                 >
-                  {submitInquiry.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Get my shortlist <ArrowRight className="h-4 w-4" /></>}
+                  {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <>Get my shortlist <ArrowRight className="h-4 w-4" /></>}
                 </button>
                 <p className="sm:col-span-2 text-center text-xs text-[#5C7A8A]">Your details are used only to respond to this inquiry.</p>
               </form>
