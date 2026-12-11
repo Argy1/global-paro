@@ -17,7 +17,8 @@ interface ChatMsg {
 
 type ChatLang = "en" | "id";
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`;
+// PHP proxy that holds the AI key on the server (public/chat-api.php).
+const CHAT_URL = `${import.meta.env.VITE_POCKETBASE_URL || ""}/chat-api.php`;
 
 /* ── i18n strings for the widget UI ── */
 const UI = {
@@ -98,10 +99,7 @@ async function streamChat({
 }) {
   const resp = await fetch(CHAT_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages, lang }),
   });
 

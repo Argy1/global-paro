@@ -15,19 +15,13 @@ export default function ResetPassword() {
   const [done, setDone] = useState(false);
   const [validSession, setValidSession] = useState(false);
 
+  // The reset email links to /reset-password?token=...
+  const token = new URLSearchParams(window.location.search).get("token") ?? "";
+
   useEffect(() => {
-    // Supabase appends #access_token=...&type=recovery to the URL
-    const hash = window.location.hash;
-    if (hash.includes("type=recovery")) {
-      setValidSession(true);
-    } else {
-      // Check if we already have an active recovery session
-      supabase.auth.getSession().then(({ data }) => {
-        if (data.session) setValidSession(true);
-        else navigate("/auth");
-      });
-    }
-  }, [navigate]);
+    if (token) setValidSession(true);
+    else navigate("/auth");
+  }, [token, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,13 +29,13 @@ export default function ResetPassword() {
       toast({ title: "Passwords don't match", variant: "destructive" });
       return;
     }
-    if (password.length < 6) {
-      toast({ title: "Password must be at least 6 characters", variant: "destructive" });
+    if (password.length < 8) {
+      toast({ title: "Password must be at least 8 characters", variant: "destructive" });
       return;
     }
     setLoading(true);
     try {
-      const { error } = await supabase.auth.updateUser({ password });
+      const { error } = await supabase.auth.confirmPasswordReset(token, password);
       if (error) throw error;
       setDone(true);
       setTimeout(() => navigate("/auth"), 2500);
@@ -78,7 +72,7 @@ export default function ResetPassword() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  minLength={6}
+                  minLength={8}
                 />
               </div>
               <div className="space-y-1">
@@ -90,7 +84,7 @@ export default function ResetPassword() {
                   onChange={(e) => setConfirm(e.target.value)}
                   placeholder="••••••••"
                   required
-                  minLength={6}
+                  minLength={8}
                 />
               </div>
               <Button type="submit" variant="cta" className="w-full" disabled={loading}>

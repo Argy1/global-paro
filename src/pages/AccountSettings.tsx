@@ -30,6 +30,7 @@ type DisplayNameForm = z.infer<typeof displayNameSchema>;
 
 const passwordSchema = z
   .object({
+    current_password: z.string().min(1, "Required"),
     new_password: z.string().min(8, "Min 8 characters"),
     confirm_password: z.string(),
   })
@@ -147,8 +148,8 @@ export default function AccountSettings() {
   const pwForm = useForm<PasswordForm>({ resolver: zodResolver(passwordSchema) });
 
   const pwMutation = useMutation({
-    mutationFn: async ({ new_password }: PasswordForm) => {
-      const { error } = await supabase.auth.updateUser({ password: new_password });
+    mutationFn: async ({ current_password, new_password }: PasswordForm) => {
+      const { error } = await supabase.auth.updateUser({ password: new_password, oldPassword: current_password });
       if (error) throw error;
     },
     onSuccess: () => {
@@ -290,6 +291,22 @@ export default function AccountSettings() {
               onSubmit={pwForm.handleSubmit((v) => pwMutation.mutate(v))}
               className="space-y-4"
             >
+              <div className="space-y-1.5">
+                <Label htmlFor="current_password">{t.accountSettings.currentPassword}</Label>
+                <Input
+                  id="current_password"
+                  type="password"
+                  placeholder="••••••••"
+                  autoComplete="current-password"
+                  {...pwForm.register("current_password")}
+                />
+                {pwForm.formState.errors.current_password && (
+                  <p className="text-xs text-destructive">
+                    {pwForm.formState.errors.current_password.message}
+                  </p>
+                )}
+              </div>
+
               <div className="space-y-1.5">
                 <Label htmlFor="new_password">{t.accountSettings.newPassword}</Label>
                 <Input

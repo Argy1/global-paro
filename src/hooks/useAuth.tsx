@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import type { User, Session } from "@supabase/supabase-js";
+import type { AuthUser as User, AuthSession as Session } from "@/integrations/pocketbase/compat";
 
 interface AuthCtx {
   user: User | null;

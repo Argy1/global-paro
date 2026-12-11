@@ -1,0 +1,1289 @@
+[
+  {
+    "name": "user_roles",
+    "type": "base",
+    "listRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "role",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_user_roles_pair` ON `user_roles` (`user_id`, `role`)"
+    ],
+    "id": "pbc_3000000001"
+  },
+  {
+    "name": "profiles",
+    "type": "base",
+    "listRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user_id = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && user_id = @request.auth.id",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "display_name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "avatar_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_profiles_user` ON `profiles` (`user_id`)"
+    ],
+    "id": "pbc_3000000002"
+  },
+  {
+    "name": "candidates",
+    "type": "base",
+    "listRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\" || (@request.auth.id != \"\" && @request.auth.verified = true && user_id = \"\" && email = @request.auth.email)",
+    "viewRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\" || (@request.auth.id != \"\" && @request.auth.verified = true && user_id = \"\" && email = @request.auth.email)",
+    "createRule": "@request.body.user_id:isset = false || (@request.auth.id != \"\" && @request.body.user_id = @request.auth.id)",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\" || (@request.auth.id != \"\" && user_id = @request.auth.id && @request.body.journey_stage:isset = false && @request.body.pipeline_status:isset = false && @request.body.assigned_support_agent:isset = false && @request.body.user_id:isset = false) || (@request.auth.id != \"\" && @request.auth.verified = true && user_id = \"\" && email = @request.auth.email && @request.body.user_id = @request.auth.id)",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "full_name",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "whatsapp_number",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "city_country",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "profession",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "education_level",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "graduation_year",
+        "required": false
+      },
+      {
+        "type": "number",
+        "name": "experience_years",
+        "required": false
+      },
+      {
+        "type": "text",
+        "name": "specialty",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "license_status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "english_level",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "english_capability",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "json",
+        "name": "target_countries",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "availability",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "cv_link",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "bool",
+        "name": "consent_contact"
+      },
+      {
+        "type": "bool",
+        "name": "consent_privacy"
+      },
+      {
+        "type": "text",
+        "name": "pipeline_status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "journey_stage",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "date_of_birth",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "university",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "str_active_number",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "bool",
+        "name": "email_verified"
+      },
+      {
+        "type": "bool",
+        "name": "whatsapp_verified"
+      },
+      {
+        "type": "json",
+        "name": "motivations",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "motivation_story",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "json",
+        "name": "challenges",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "challenge_story",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "json",
+        "name": "help_needed",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "assigned_support_agent",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "device_type",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_candidates_user` ON `candidates` (`user_id`)",
+      "CREATE INDEX `idx_candidates_email` ON `candidates` (`email`)"
+    ],
+    "id": "pbc_3000000003"
+  },
+  {
+    "name": "candidate_documents",
+    "type": "base",
+    "listRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user_id = @request.auth.id",
+    "updateRule": null,
+    "deleteRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "candidate_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "file_name",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "file_path",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "file_type",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "file_size_bytes",
+        "required": false
+      },
+      {
+        "type": "autodate",
+        "name": "uploaded_at",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000004"
+  },
+  {
+    "name": "employer_inquiries",
+    "type": "base",
+    "listRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "company_name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "contact_name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "phone",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "country",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "nurses_needed",
+        "required": false
+      },
+      {
+        "type": "json",
+        "name": "specialties_needed",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "message",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "institution_name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "institutional_email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "contact_mobile",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "workforce_needs",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "preferred_timeline",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "employer_status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000005"
+  },
+  {
+    "name": "chat_messages",
+    "type": "base",
+    "listRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "visitor_name",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "visitor_email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "visitor_phone",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "message",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "admin_notes",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "date",
+        "name": "resolved_at"
+      },
+      {
+        "type": "text",
+        "name": "resolved_by",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000006"
+  },
+  {
+    "name": "chat_escalation_tickets",
+    "type": "base",
+    "listRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "conversation_id",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "whatsapp",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "issue_summary",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "priority",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "status",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "assigned_to",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "date",
+        "name": "first_response_at"
+      },
+      {
+        "type": "date",
+        "name": "resolved_at"
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000007"
+  },
+  {
+    "name": "webinars",
+    "type": "base",
+    "listRule": "is_published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "is_published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "title",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "subtitle",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "description",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "topic",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "cost",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "schedule",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "contact_email",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "register_link",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "bool",
+        "name": "is_published"
+      },
+      {
+        "type": "bool",
+        "name": "is_featured"
+      },
+      {
+        "type": "json",
+        "name": "learn_items",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "cover_image_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "event_date",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "order_index",
+        "required": false
+      },
+      {
+        "type": "text",
+        "name": "slug",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "speaker_name",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "speaker_bio",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "speaker_photo_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_webinars_slug` ON `webinars` (`slug`)"
+    ],
+    "id": "pbc_3000000008"
+  },
+  {
+    "name": "webinar_registrations",
+    "type": "base",
+    "listRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "",
+    "updateRule": null,
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "webinar_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "full_name",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "email",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "whatsapp",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "notes",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "registered_at",
+        "onCreate": true,
+        "onUpdate": false
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX `idx_webinar_regs_webinar` ON `webinar_registrations` (`webinar_id`)"
+    ],
+    "id": "pbc_3000000009"
+  },
+  {
+    "name": "content_items",
+    "type": "base",
+    "listRule": "published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "type",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "title",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "slug",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "excerpt",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "body",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "json",
+        "name": "tags",
+        "maxSize": 5000000
+      },
+      {
+        "type": "text",
+        "name": "cover_image_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "bool",
+        "name": "published"
+      },
+      {
+        "type": "text",
+        "name": "publish_date",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "country_focus",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_content_items_slug` ON `content_items` (`slug`)"
+    ],
+    "id": "pbc_3000000010"
+  },
+  {
+    "name": "quickstart_chapters",
+    "type": "base",
+    "listRule": "is_published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "is_published = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "title",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "slug",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "summary",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "body",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "order_index",
+        "required": false
+      },
+      {
+        "type": "bool",
+        "name": "is_published"
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_quickstart_slug` ON `quickstart_chapters` (`slug`)"
+    ],
+    "id": "pbc_3000000011"
+  },
+  {
+    "name": "faq_items",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "question",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "answer",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "category",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "number",
+        "name": "priority",
+        "required": false
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000012"
+  },
+  {
+    "name": "site_settings",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "key",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "value",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "description",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_site_settings_key` ON `site_settings` (`key`)"
+    ],
+    "id": "pbc_3000000013"
+  },
+  {
+    "name": "social_links",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "instagram_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "tiktok_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "linkedin_url",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000014"
+  },
+  {
+    "name": "whatsapp_groups",
+    "type": "base",
+    "listRule": "is_active = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "is_active = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "segment_name",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "description",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "join_link",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "bool",
+        "name": "is_active"
+      },
+      {
+        "type": "number",
+        "name": "order_index",
+        "required": false
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [],
+    "id": "pbc_3000000015"
+  },
+  {
+    "name": "pathways",
+    "type": "base",
+    "listRule": "is_active = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "is_active = true || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "updateRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "deleteRule": "@collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "title",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "slug",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "country",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "short_summary",
+        "required": false,
+        "max": 200000
+      },
+      {
+        "type": "json",
+        "name": "requirements",
+        "maxSize": 5000000
+      },
+      {
+        "type": "json",
+        "name": "timeline_steps",
+        "maxSize": 5000000
+      },
+      {
+        "type": "json",
+        "name": "documents_checklist",
+        "maxSize": 5000000
+      },
+      {
+        "type": "json",
+        "name": "faq",
+        "maxSize": 5000000
+      },
+      {
+        "type": "bool",
+        "name": "is_active"
+      },
+      {
+        "type": "number",
+        "name": "order_index",
+        "required": false
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_pathways_slug` ON `pathways` (`slug`)"
+    ],
+    "id": "pbc_3000000016"
+  },
+  {
+    "name": "avatar_files",
+    "type": "base",
+    "listRule": "",
+    "viewRule": "",
+    "createRule": "@request.auth.id != \"\" && @request.body.user_id = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && user_id = @request.auth.id",
+    "deleteRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "path",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "file",
+        "name": "file",
+        "maxSelect": 1,
+        "maxSize": 5242880,
+        "protected": false,
+        "mimeTypes": [
+          "image/jpeg",
+          "image/png",
+          "image/webp",
+          "image/gif"
+        ]
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_avatar_files_path` ON `avatar_files` (`path`)"
+    ],
+    "id": "pbc_3000000017"
+  },
+  {
+    "name": "document_files",
+    "type": "base",
+    "listRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "viewRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "createRule": "@request.auth.id != \"\" && @request.body.user_id = @request.auth.id",
+    "updateRule": "@request.auth.id != \"\" && user_id = @request.auth.id",
+    "deleteRule": "@request.auth.id != \"\" && user_id = @request.auth.id || @collection.user_roles:adm.user_id ?= @request.auth.id && @collection.user_roles:adm.role ?= \"admin\"",
+    "fields": [
+      {
+        "type": "text",
+        "name": "path",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "text",
+        "name": "user_id",
+        "required": true,
+        "max": 200000
+      },
+      {
+        "type": "file",
+        "name": "file",
+        "maxSelect": 1,
+        "maxSize": 20971520,
+        "protected": true
+      },
+      {
+        "type": "autodate",
+        "name": "created_at",
+        "onCreate": true,
+        "onUpdate": false
+      },
+      {
+        "type": "autodate",
+        "name": "updated_at",
+        "onCreate": true,
+        "onUpdate": true
+      }
+    ],
+    "indexes": [
+      "CREATE UNIQUE INDEX `idx_document_files_path` ON `document_files` (`path`)"
+    ],
+    "id": "pbc_3000000018"
+  }
+]

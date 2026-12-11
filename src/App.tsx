@@ -29,6 +29,7 @@ import EmployerThanks from "./pages/EmployerThanks";
 import Privacy from "./pages/Privacy";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
+import VerifyEmail from "./pages/VerifyEmail";
 import Portal from "./pages/Portal";
 import AccountSettings from "./pages/AccountSettings";
 import { PortalProtectedRoute } from "./components/portal/PortalProtectedRoute";
@@ -94,6 +95,7 @@ const App = () => (
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
               {/* Candidate Portal */}
               <Route path="/portal" element={<PortalProtectedRoute><Portal /></PortalProtectedRoute>} />
               <Route path="/account-settings" element={<PortalProtectedRoute><AccountSettings /></PortalProtectedRoute>} />

@@ -1,4 +1,4 @@
-﻿# Global PARO - Technical Documentation
+# Global PARO - Technical Documentation
 
 **Live URL:** https://globalparo.com 
 **Platform:** React + Supabase
@@ -10,9 +10,9 @@
 1. [Tech Stack](#tech-stack)
 2. [Development Setup](#development-setup)
 3. [Project Structure](#project-structure)
-4. [Database Schema](#database-schema)
+4. [Database Schema](#database-pocketbase)
 5. [Authentication and Roles](#authentication-and-roles)
-6. [Edge Functions (API)](#edge-functions-api)
+6. [AI chat proxy](#ai-chat-proxy)
 7. [i18n / Translations](#i18n--translations)
 8. [Environment Variables](#environment-variables)
 9. [Deployment](#deployment)
@@ -32,9 +32,8 @@
 | Forms | React Hook Form + Zod |
 | Charts | Recharts |
 | Icons | Lucide React |
-| Backend | Supabase (PostgreSQL 14 + Auth + Storage + Edge Functions) |
-| Edge Runtime | Deno (TypeScript) |
-| AI Model | Google Gemini 3 Flash |
+| Backend | PocketBase v0.40 (SQLite, Auth, file storage) hosted on Hostinger at `/api` |
+| AI chat | PHP proxy (`public/chat-api.php`) calling Claude or any OpenAI-compatible API |
 | Deployment | Hostinger |
 
 ---
@@ -80,128 +79,70 @@ The app will be available at `http://localhost:8080`.
 
 ```text
 /
-|- public/                   # Static assets (favicon, robots.txt, sitemap)
+|- public/                   # Static assets, .htaccess, chat-api.php (AI proxy), chat/system-prompt.txt
+|- pocketbase/               # build-collections.mjs -> collections.json (schema + access rules)
 |- src/
 |  |- assets/                # Images, icons, and static media
-|  |- components/
-|  |  |- ui/                 # shadcn/ui base components
-|  |  |- layout/             # Navbar, Footer, Layout wrappers, ChatWidget
-|  |  |- campaign/           # Landing page sections
-|  |  |- admin/              # Admin dashboard components
-|  |  |- portal/             # Candidate portal components
-|  |  |- about/              # About page sections
-|  |  |- home/               # Home page components
-|  |  `- whatwedo/           # What We Do page components
-|  |- hooks/                 # Custom React hooks
+|  |- components/            # ui (shadcn), layout, campaign, admin, portal, about, home, whatwedo
+|  |- hooks/                 # Custom React hooks (data access)
 |  |- i18n/                  # Translation files
-|  |- integrations/supabase/ # Supabase client + types
+|  |- integrations/
+|  |  |- pocketbase/compat.ts   # Adapter: supabase-style query builder/auth/storage on PocketBase
+|  |  `- supabase/              # client.ts re-exports the adapter; types.ts holds enums/table types
 |  |- lib/                   # Utility helpers
 |  |- pages/                 # Route-level pages
 |  |- App.tsx                # Root routing configuration
-|  |- main.tsx               # React entry point
-|  `- index.css              # Global CSS + design tokens
-|- supabase/
-|  |- functions/chat/index.ts # AI chat edge function (Deno)
-|  `- config.toml             # Supabase project configuration
+|  `- main.tsx               # React entry point
+|- supabase/migrations/      # Legacy schema of the old Supabase project (reference only)
+|- scripts/                  # Google Apps Script for employer inquiries
 |- tailwind.config.ts
 `- vite.config.ts
 ```
 
 ---
 
-## Database Schema
+## Database (PocketBase)
 
-All tables live in the `public` schema with Row Level Security (RLS) enabled.
+The backend is a PocketBase instance created in Hostinger hPanel (Website > Database > PocketBase).
+It is served at `https://globalparo.com/api` and its admin dashboard at `https://globalparo.com/_/`.
 
-### Core Tables
+- Pages and hooks still call `supabase.from(...)`, `supabase.auth...`, `supabase.storage...`.
+  Those calls are handled by `src/integrations/pocketbase/compat.ts`, which translates them to PocketBase.
+- Collections: `candidates`, `candidate_documents`, `employer_inquiries`, `webinars`, `webinar_registrations`,
+  `quickstart_chapters`, `content_items`, `faq_items`, `site_settings`, `social_links`, `whatsapp_groups`,
+  `pathways`, `chat_messages`, `chat_escalation_tickets`, `profiles`, `user_roles`, and the file collections
+  `avatar_files` (public) and `document_files` (private). Auth users live in PocketBase's built-in `users`.
+- Schema and access rules are defined in `pocketbase/build-collections.mjs`. To change them, edit the script, run
+  `node pocketbase/build-collections.mjs`, then in the dashboard: Settings > Import collections, load
+  `pocketbase/collections.json`, **turn on "Merge with the existing collections"**, review and confirm.
 
-#### `candidates`
-Stores all nurse/candidate registrations.
+### Setting up a fresh PocketBase
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | uuid (PK) | Auto-generated |
-| `user_id` | uuid | Links to `auth.users` (nullable) |
-| `full_name` | text | Required |
-| `whatsapp_number` | text | Required |
-| `email` | text | Optional |
-| `journey_stage` | enum | New -> Contacted -> Screening -> Preparing -> Ready -> Placed -> Closed |
-| `pipeline_status` | enum | new -> contacted -> screened -> qualified -> in_process -> placed -> closed |
-| `profession` | enum | Nurse / Midwife / Other |
-| `education_level` | enum | Diploma / Bachelor / Master / Other |
-| `english_level` | enum | IELTS / OET / Basic / Intermediate / Advanced / Not Yet |
-| `target_countries` | text[] | Array of target destination countries |
-| `created_at` | timestamptz | Auto |
-
-#### `employer_inquiries`
-Hospital/clinic inquiries from the Employer page.
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | uuid (PK) | Auto-generated |
-| `institution_name` | text | Hospital/clinic name |
-| `contact_name` | text | Contact person |
-| `institutional_email` | text | Official email |
-| `nurses_needed` | int | Number of nurses required |
-| `employer_status` | enum | New / Contacted / Meeting Booked / Closed |
-| `created_at` | timestamptz | Auto |
-
-#### `webinars`
-Webinar events managed by admins.
-
-#### `chat_conversations` and `conversation_messages`
-AI chat session history, linked to `user_identifier`.
-
-#### `chat_escalation_tickets`
-Human escalation tickets created when user types "talk to human".
-
-#### `content` and `content_items`
-CMS tables for News and Success Stories.
-
-#### `profiles`
-Extended user profile data linked to `auth.users`.
-
-#### `user_roles`
-Role assignments separate from profiles.
-
-#### `site_settings`, `social_links`, `whatsapp_groups`, `pathways`, `quickstart_chapters`, `faq_items`, `candidate_documents`
-Operational content/configuration tables used by admin features.
+1. Create the PocketBase database in hPanel and save the superuser password.
+2. Import `pocketbase/collections.json` as described above.
+3. Settings > Application: set the application URL to `https://globalparo.com`.
+4. Settings > Mail settings: configure SMTP (e.g. Hostinger mailbox `hello@globalparo.com`). Verification and
+   password-reset emails link to `/verify-email?token=...` and `/reset-password?token=...`; the templates are on
+   the `users` collection.
+5. Create the first admin: sign up on `/auth`, then in the dashboard add a `user_roles` record with
+   `user_id` = that user's id and `role` = `admin`.
 
 ---
 
 ## Authentication and Roles
 
-Authentication is handled by Supabase Auth with email/password.
-
-Roles are stored in a separate `user_roles` table to prevent privilege escalation.
-
-```sql
--- Available roles
-'admin' | 'moderator' | 'user' | 'editor' | 'support_agent'
-```
+Email and password through PocketBase auth (minimum 8 characters). Admins are rows in `user_roles` with
+`role = "admin"`. Candidate records created by the public form are claimed by an account only when the account's
+email is verified and matches the candidate's email.
 
 ---
 
-## Edge Functions (API)
+## AI chat proxy
 
-Deployed as Deno serverless functions on Supabase Edge Functions.
-
-### `POST /functions/v1/chat`
-
-AI chat endpoint using Google Gemini 3 Flash via Lovable AI Gateway.
-
-**Request body:**
-
-```json
-{
-  "messages": [{ "role": "user", "content": "How do I register?" }],
-  "lang": "en"
-}
-```
-
-**Response:** `text/event-stream` (SSE/streaming)
-
-Supported languages: `en` (English) and `id` (Bahasa Indonesia)
+`public/chat-api.php` receives `{ "messages": [...], "lang": "en" | "id" }` and answers in the SSE format the chat
+widget parses. The API key is never in the repository: create `/domains/globalparo.com/chat-config.php`
+(one level above `public_html`) as described at the top of `chat-api.php`. The assistant's knowledge lives in
+`public/chat/system-prompt.txt`.
 
 ---
 
@@ -218,34 +159,25 @@ Language preference is saved in `localStorage` with key `gp_lang`.
 
 ## Environment Variables
 
-The `.env` file is auto-generated. It contains:
-
 ```env
-VITE_SUPABASE_URL=https://<project-id>.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=<anon-key>
-VITE_SUPABASE_PROJECT_ID=<project-id>
+VITE_POCKETBASE_URL="https://globalparo.com"
 ```
 
-Important: do not edit `.env` manually because it is managed by the platform.
+Only the public PocketBase URL is needed by the frontend. No secrets belong in this file.
 
 ---
 
 ## Deployment
 
-### Manual Deployment (via GitHub)
-
-1. Push changes to GitHub repository.
-2. Hostinger detects changes and rebuilds automatically.
+Hostinger builds and serves the site (Vite, Node 22) from the GitHub repository. Files in `public/` (including
+`.htaccess` and `chat-api.php`) are copied to the web root. PocketBase is served by Hostinger under `/api` and `/_/`.
 
 ---
 
 ## API Documentation
 
-Interactive API docs are available in the app at:
+Interactive overview of the collections and examples is available in the app at:
 
 ```text
 /docs
 ```
-
----
-

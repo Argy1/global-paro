@@ -32,7 +32,9 @@ export default function Auth() {
         navigate(redirectTo === "portal" ? "/portal" : "/admin");
       } else if (view === "signup") {
         await signUp(email, password, displayName);
-        toast({ title: t.auth.checkEmail, description: t.auth.confirmationSent });
+        // The account is active and signed in right away (no email confirmation step).
+        toast({ title: t.auth.accountCreated, description: t.auth.confirmationSent });
+        navigate(redirectTo === "portal" ? "/portal" : "/admin");
       } else {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -89,7 +91,7 @@ export default function Auth() {
                   </button>
                 )}
               </div>
-              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={6} />
+              <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required minLength={8} />
             </div>
           )}
           <Button type="submit" variant="cta" className="w-full" disabled={loading}>
