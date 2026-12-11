@@ -25,11 +25,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-function fail(int $status, string $message): void {
+function fail(int $status, string $message, ?string $detail = null): void {
     http_response_code($status);
     header('Content-Type: application/json');
-    echo json_encode(['error' => $message]);
+    // `detail` is the AI provider's own error text (never the API key); the widget only shows `error`.
+    echo json_encode($detail === null ? ['error' => $message] : ['error' => $message, 'detail' => $detail]);
     exit;
+}
+
+function provider_detail(string $raw): string {
+    $d = json_decode($raw, true);
+    $msg = $d['error']['message'] ?? ($d[0]['error']['message'] ?? $raw);
+    return mb_substr((string) $msg, 0, 300);
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -98,21 +105,22 @@ curl_setopt_array($ch, [
 ]);
 $raw = curl_exec($ch);
 $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+$curlError = curl_error($ch);
 curl_close($ch);
 
 if ($raw === false) {
-    fail(502, 'Gagal menghubungi AI');
+    fail(502, 'Gagal menghubungi AI', 'curl: ' . $curlError);
 }
 if ($status === 429) {
-    fail(429, 'Terlalu banyak permintaan, coba lagi nanti.');
+    fail(429, 'Terlalu banyak permintaan, coba lagi nanti.', provider_detail($raw));
 }
 if ($status === 401 || $status === 402 || $status === 403) {
     error_log('chat-api: provider auth/billing error ' . $status . ' ' . substr($raw, 0, 300));
-    fail(402, 'Layanan AI sedang tidak tersedia. Silakan hubungi support.');
+    fail(402, 'Layanan AI sedang tidak tersedia. Silakan hubungi support.', 'HTTP ' . $status . ': ' . provider_detail($raw));
 }
 if ($status < 200 || $status >= 300) {
     error_log('chat-api: provider error ' . $status . ' ' . substr($raw, 0, 300));
-    fail(500, 'Gagal menghubungi AI');
+    fail(500, 'Gagal menghubungi AI', 'HTTP ' . $status . ': ' . provider_detail($raw));
 }
 
 $data = json_decode($raw, true);
@@ -120,7 +128,7 @@ $text = $config['provider'] === 'anthropic'
     ? ($data['content'][0]['text'] ?? '')
     : ($data['choices'][0]['message']['content'] ?? '');
 if ($text === '') {
-    fail(500, 'Gagal menghubungi AI');
+    fail(500, 'Gagal menghubungi AI', 'Empty answer: ' . mb_substr($raw, 0, 300));
 }
 
 header('Content-Type: text/event-stream');
